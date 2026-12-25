@@ -28,7 +28,7 @@ jobs:
         with: { name: windows, path: desktop/release/RemontCRM-*.exe }
 
   ios:
-    runs-on: macos-15
+    runs-on: macos-15-intel   # очередь Mac на Apple Silicon у GitHub часто переполнена
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
