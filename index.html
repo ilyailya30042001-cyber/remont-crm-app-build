@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-256.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-512.png">
+  <title>Ремонт CRM</title>
+  <script>
+    // Диагностика запуска: срабатывает, даже если основной код не загрузился
+    (function () {
+      var errs = [];
+      function show(reason, tech) {
+        if (window.__booted) return;
+        var el = document.getElementById('boot-fail');
+        el.style.display = 'block';
+        el.querySelector('.bf-reason').textContent = reason;
+        el.querySelector('.bf-tech').textContent = (tech || errs.join('\n')) + '\n\n' + navigator.userAgent;
+      }
+      window.addEventListener('error', function (e) {
+        errs.push((e.message || 'Ошибка загрузки') + (e.filename ? ' @ ' + e.filename + ':' + e.lineno : '') + (e.target && e.target.src ? ' ' + e.target.src : ''));
+      }, true);
+      window.__bootFail = show;
+      setTimeout(function () {
+        if (window.__booted) return;
+        var m = navigator.userAgent.match(/Chrome\/(\d+)/);
+        var reason = 'Приложение не запустилось.';
+        if (!('noModule' in HTMLScriptElement.prototype)) reason = 'Слишком старый браузер / WebView: не поддерживаются современные скрипты. Обновите «Android System WebView» и Chrome в Google Play (или iOS).';
+        else if (m && +m[1] < 90) reason = 'Устаревший WebView (Chrome ' + m[1] + '). Обновите «Android System WebView» в Google Play и перезапустите приложение.';
+        else if (errs.length) reason = 'Не удалось загрузить файлы приложения. Переустановите приложение или очистите кэш.';
+        try { localStorage.setItem('__t', 1); localStorage.removeItem('__t'); } catch (e) { reason = 'Нет доступа к хранилищу данных (режим инкогнито или запрет cookies/данных сайтов).'; }
+        show(reason);
+      }, 8000);
+    })();
+  </script>
+  <style>
+    #boot-fail{display:none;position:fixed;inset:0;padding:calc(env(safe-area-inset-top) + 32px) 24px 24px;background:#111;color:#eee;font:16px/1.45 system-ui,sans-serif;z-index:9999;overflow:auto}
+    #boot-fail h2{margin:0 0 12px;font-size:22px}#boot-fail pre{white-space:pre-wrap;font-size:12px;background:#000;padding:12px;border-radius:12px;color:#f88}
+    #boot-fail button{margin-top:16px;padding:12px 20px;border-radius:99px;border:0;background:#fff;color:#000;font-size:16px}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="boot-fail"><h2>⚠ Ошибка запуска</h2><p class="bf-reason"></p><pre class="bf-tech"></pre><button onclick="location.reload()">Перезапустить</button></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

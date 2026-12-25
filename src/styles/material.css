@@ -1,0 +1,81 @@
+/* ===== Android 17 · Material 3 Expressive (динамические цвета от акцента) ===== */
+[data-theme=material] {
+  --font: 'Roboto Flex Variable', 'Roboto', system-ui, sans-serif;
+  --font-title: 'Roboto Flex Variable', 'Roboto', sans-serif;
+  --r-card: 28px; --r-row: 20px; --r-chip: 10px; --r-sheet: 32px; --r-input: 16px;
+  --tabbar-h: 80px;
+}
+[data-theme=material][data-scheme=light] {
+  --bg: oklch(0.985 0.008 var(--hue)); --appbar-bg: var(--bg);
+  --surface: oklch(0.955 0.014 var(--hue)); --surface-2: oklch(0.91 0.02 var(--hue));
+  --on: oklch(0.2 0.015 var(--hue)); --on-2: oklch(0.45 0.02 var(--hue)); --line: oklch(0.78 0.02 var(--hue));
+  --primary: oklch(0.48 0.12 var(--hue)); --on-primary: #fff;
+  --primary-c: oklch(0.89 0.07 var(--hue)); --on-primary-c: oklch(0.25 0.07 var(--hue));
+  --tertiary-c: oklch(0.9 0.06 calc(var(--hue) + 80)); --on-tertiary-c: oklch(0.28 0.07 calc(var(--hue) + 80));
+  --tab-bg: oklch(0.94 0.016 var(--hue));
+}
+[data-theme=material][data-scheme=dark] {
+  --bg: oklch(0.17 0.01 var(--hue)); --appbar-bg: var(--bg);
+  --surface: oklch(0.22 0.014 var(--hue)); --surface-2: oklch(0.28 0.018 var(--hue));
+  --on: oklch(0.93 0.01 var(--hue)); --on-2: oklch(0.75 0.02 var(--hue)); --line: oklch(0.4 0.02 var(--hue));
+  --primary: oklch(0.82 0.1 var(--hue)); --on-primary: oklch(0.25 0.07 var(--hue));
+  --primary-c: oklch(0.36 0.08 var(--hue)); --on-primary-c: oklch(0.9 0.06 var(--hue));
+  --tertiary-c: oklch(0.36 0.07 calc(var(--hue) + 80)); --on-tertiary-c: oklch(0.9 0.06 calc(var(--hue) + 80));
+  --tab-bg: oklch(0.21 0.014 var(--hue));
+}
+[data-theme=material] .appbar.scrolled { background: var(--surface); }
+[data-theme=material] .large-title h1 { font-size: 36px; font-weight: 500; font-variation-settings: 'wdth' 110, 'GRAD' 0; letter-spacing: -.01em; }
+[data-theme=material] .appbar.root .large-title h1 { font-size: 40px; font-variation-settings: 'wdth' 120, 'wght' 620; }
+[data-theme=material] .appbar-title { font-weight: 500; font-size: 22px; }
+[data-theme=material] .section-h h2 { color: var(--primary); font-weight: 600; font-size: 14px; letter-spacing: .01em; }
+
+/* Expressive: сегментированные списки — крупные внешние скругления, маленькие внутренние */
+[data-theme=material] .list { gap: 3px; border-radius: 0; overflow: visible; }
+[data-theme=material] .list > .row { border-radius: 6px; }
+[data-theme=material] .list > .row:first-child { border-top-left-radius: var(--r-row); border-top-right-radius: var(--r-row); }
+[data-theme=material] .list > .row:last-child { border-bottom-left-radius: var(--r-row); border-bottom-right-radius: var(--r-row); }
+[data-theme=material] .row-ic { border-radius: 50%; }
+[data-theme=material] .cards { gap: 8px; }
+[data-theme=material] .cards > .card { border-radius: 8px; }
+[data-theme=material] .cards > .card:first-child { border-top-left-radius: var(--r-card); border-top-right-radius: var(--r-card); }
+[data-theme=material] .cards > .card:last-child { border-bottom-left-radius: var(--r-card); border-bottom-right-radius: var(--r-card); }
+[data-theme=material] .cards > .card:only-child { border-radius: var(--r-card); }
+
+/* плитки с формами Material Expressive */
+[data-theme=material] .tile-a { border-radius: 36px 36px 36px 12px; }
+[data-theme=material] .tile-b { background: var(--tertiary-c); color: var(--on-tertiary-c); border-radius: 36px 36px 12px 36px; }
+[data-theme=material] .tile-b .tile-label, [data-theme=material] .tile-b .tile-sub { color: inherit; opacity: .8; }
+[data-theme=material] .tile-num { font-size: 40px; font-weight: 500; font-variation-settings: 'wdth' 130, 'wght' 600; }
+[data-theme=material] .tile.wide .tile-num { font-size: 32px; }
+[data-theme=material] .quick-btn { border-radius: 20px; }
+[data-theme=material] .quick-btn .ic { background: var(--primary-c); color: var(--on-primary-c); width: 48px; height: 48px; padding: 12px; border-radius: 16px; transition: border-radius .3s var(--ease); }
+[data-theme=material] .quick-btn:active .ic { border-radius: 50%; }
+
+[data-theme=material] .badge { border-radius: 8px; }
+[data-theme=material] .chip { border-radius: 10px; border-color: var(--line); }
+[data-theme=material] .chip.on { background: var(--primary-c); }
+[data-theme=material] .chip.on::before { content: '✓'; margin-right: 6px; font-weight: 700; }
+[data-theme=material] .search { background: var(--surface-2); height: 56px; border-radius: 28px; }
+[data-theme=material] .btn { height: 52px; border-radius: 26px; transition: border-radius .25s var(--ease), transform .1s; }
+[data-theme=material] .btn:active { border-radius: 14px; }
+[data-theme=material] .btn.sm { height: 40px; }
+[data-theme=material] .btn.outlined { background: transparent; border-color: var(--line); color: var(--primary); }
+[data-theme=material] .input { background: transparent; border-color: var(--line); border-radius: 4px; }
+[data-theme=material] .card .input { background: var(--bg); }
+[data-theme=material] .input:focus { border-width: 2px; padding: 11px 13px; box-shadow: none; }
+[data-theme=material] .fab { border-radius: 20px; height: 64px; padding: 0 24px 0 20px; font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,.16); background: var(--primary); color: var(--on-primary); }
+[data-theme=material] .fab:active { border-radius: 32px; }
+[data-theme=material] .steps .step { height: 8px; border-radius: 4px; }
+[data-theme=material] .status-card { background: color-mix(in srgb, var(--c) 12%, var(--surface)); }
+
+/* нижняя навигация с «пилюлей» */
+[data-theme=material] .tab-ic { width: 64px; height: 32px; }
+[data-theme=material] .tab.active .tab-ic { background: var(--primary-c); color: var(--on-primary-c); animation: m3pill .35s var(--ease); }
+[data-theme=material] .tab.active { font-weight: 700; }
+@keyframes m3pill { from { transform: scaleX(.4); opacity: .4; } }
+[data-theme=material] .sheet { background: var(--surface); }
+[data-theme=material] .sheet .row, [data-theme=material] .sheet .search { background: var(--bg); }
+[data-theme=material] .grabber { width: 32px; height: 4px; margin-top: 14px; }
+[data-theme=material] .scrim { background: rgba(0,0,0,.32); }
+[data-theme=material] #toast { border-radius: 8px; left: 16px; right: 16px; transform: translateY(20px); text-align: left; max-width: none; background: oklch(0.3 0.01 var(--hue)); color: #fff; }
+[data-theme=material] #toast.show { transform: none; }

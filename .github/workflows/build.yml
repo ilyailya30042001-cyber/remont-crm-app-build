@@ -1,0 +1,64 @@
+# Сборка Ремонт CRM для Windows и iPhone на серверах GitHub (в открытом репозитории — бесплатно).
+# Код сюда копируется из основного (закрытого) репозитория скриптом scripts/public-sync.sh — правки делаются там.
+name: Сборка Windows и iPhone
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: { group: build, cancel-in-progress: true }
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run build
+      - name: Установщик и портативная версия
+        working-directory: desktop
+        shell: bash
+        run: |
+          npm ci
+          rm -rf app && cp -r ../dist app
+          npx electron-builder --win nsis portable --x64 --publish never
+      - uses: actions/upload-artifact@v5
+        with: { name: windows, path: desktop/release/RemontCRM-*.exe }
+
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm ci && npm run build && npx cap sync ios
+      - name: Сборка без подписи (подписывается при установке через Sideloadly / AltStore)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -archivePath build/App.xcarchive archive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | tail -40
+          mkdir -p Payload && cp -R build/App.xcarchive/Products/Applications/App.app Payload/
+          V=$(node -p "require('./package.json').version")
+          zip -qr "RemontCRM-$V-unsigned.ipa" Payload
+      - uses: actions/upload-artifact@v5
+        with: { name: ios, path: RemontCRM-*-unsigned.ipa }
+
+  # Выпуск с готовыми файлами: отсюда их забирает сервер мастерской
+  release:
+    needs: [windows, ios]
+    if: always() && (needs.windows.result == 'success' || needs.ios.result == 'success')
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: { path: out, merge-multiple: true }
+      - name: Выпуск
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=$(node -p "require('./package.json').version")
+          ls -l out
+          gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" --title "Ремонт CRM $V" --notes "Windows и iPhone $V" --target "$GITHUB_SHA"
+          gh release upload "v$V" out/* --clobber

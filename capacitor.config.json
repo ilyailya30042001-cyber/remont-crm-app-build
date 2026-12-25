@@ -1,0 +1,7 @@
+{
+  "appId": "ru.remont.crm",
+  "appName": "Ремонт CRM",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false },
+  "plugins": { "SystemBars": { "insetsHandling": "css" } }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Значок в строке состояния: телефон с линией пульса (одноцветный) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="1040" android:viewportHeight="1040">
+    <group android:translateX="-250" android:translateY="25">
+        <group android:rotation="17" android:pivotX="745" android:pivotY="495">
+            <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="60"
+                android:pathData="M617,150 H873 A62,62 0 0 1 935,212 V778 A62,62 0 0 1 873,840 H617 A62,62 0 0 1 555,778 V212 A62,62 0 0 1 617,150 Z"/>
+        </group>
+        <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="60"
+            android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M368,497 L625,497 L657,588 L735,328 L818,618 L868,497 L1120,497"/>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M1136,457 A40,40 0 1 1 1135.9,457 Z"/>
+    </group>
+</vector>

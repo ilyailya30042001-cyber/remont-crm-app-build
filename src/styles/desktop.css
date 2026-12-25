@@ -1,0 +1,101 @@
+/* ===== Компьютер и планшет: боковое меню, диалоги по центру, сетка карточек ===== */
+.side-head, .side-new, .side-extra { display: none; }
+
+/* заголовок окна Windows-приложения (кнопки окна рисует сама Windows справа) */
+html.electron { --sat: 40px; }
+#titlebar { position: fixed; z-index: 1000; top: 0; left: 0; right: 0; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 16px;
+  background: var(--bg); color: var(--on); font-size: 12px; -webkit-app-region: drag; user-select: none; }
+#titlebar b { font-weight: 400; }
+#titlebar img { width: 16px; height: 16px; border-radius: 4px; }
+
+@media (hover: hover) {
+  .ptr { display: none; }
+  button.row:hover, button.card:hover, .quick-btn:hover, button.tile:hover, .theme-opt:hover { filter: brightness(.97); }
+  [data-scheme=dark] button.row:hover, [data-scheme=dark] button.card:hover, [data-scheme=dark] .quick-btn:hover, [data-scheme=dark] button.tile:hover { filter: brightness(1.15); }
+  .chip:hover, .icon-btn:hover, .tab:hover .tab-ic { background: color-mix(in srgb, var(--on) 6%, transparent); }
+  .btn:hover { filter: brightness(1.05); }
+  button.card:active, .quick-btn:active, .tile:active { transform: scale(.99); }
+}
+
+/* Широкий экран (компьютер, планшет) и телефон в горизонтальном положении: боковое меню.
+   html[data-theme] — чтобы правила были сильнее нижних панелей конкретных тем (iOS, Nothing). */
+@media (min-width: 900px) and (min-height: 560px), (orientation: landscape) and (min-width: 600px) {
+  :root { --side: 264px; }
+  html[data-theme] body { padding: 0 0 40px calc(var(--side) + var(--sal)); }
+  html[data-theme] body.has-fab { padding-bottom: 100px; }
+  html[data-theme] body.login-mode { padding-left: 0; }
+
+  html[data-theme] .tabbar { top: var(--sat); left: 0; right: auto; bottom: 0; width: calc(var(--side) + var(--sal)); padding: 12px 12px calc(16px + var(--sab)) calc(12px + var(--sal)); display: flex; flex-direction: column; gap: 4px; overflow-y: auto;
+    background: var(--tab-bg); box-shadow: 1px 0 0 var(--line); border: 0; pointer-events: auto; transform: none; }
+  html[data-theme=ios] .tabbar { background: var(--bg); }
+  .side-head { display: flex; align-items: center; gap: 12px; padding: 8px 8px 14px; min-width: 0; }
+  .side-head > span { min-width: 0; }
+  .side-head b { display: block; font-size: 15px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .side-head small { display: block; color: var(--on-2); font-size: 12px; line-height: 1.3; }
+  .side-logo { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+  .side-new { display: flex; flex: none; align-items: center; gap: 10px; height: 44px; padding: 0 16px; margin-bottom: 10px; border-radius: var(--r-btn);
+    background: var(--primary); color: var(--on-primary); font-weight: 600; }
+  html[data-theme] .tabbar-inner { flex: none; flex-direction: column; height: auto; max-width: none; margin: 0; padding: 0; gap: 2px; border-radius: 0;
+    background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .side-extra { display: flex; flex: none; flex-direction: column; gap: 2px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  html[data-theme] .tabbar .tab { flex: none; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; height: 40px; min-height: 40px; padding: 0 8px;
+    border-radius: 8px; font-size: 14px; line-height: 1.2; position: relative; letter-spacing: normal; }
+  html[data-theme=ios] .tabbar .tab { border-radius: 12px; font-size: 15px; font-weight: 500; }
+  html[data-theme] .tabbar .tab-ic { width: 28px; height: 28px; flex: none; background: none !important; }
+  html[data-theme] .tabbar .tab-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html[data-theme=nothing] .tabbar .tab-label { font-size: 12px; }
+  html[data-theme=nothing] .tab.active .tab-ic::after { top: 2px; right: -2px; }
+  html[data-theme] .tabbar .tab.active { background: color-mix(in srgb, var(--on) 8%, transparent); color: var(--on); }
+  html[data-theme=ios] .tabbar .tab.active { color: var(--primary); }
+  html[data-theme] .tabbar .tab-badge { top: -3px; left: auto; right: -5px; margin: 0; }
+
+  html[data-theme] .fab { bottom: 28px; right: 32px; }
+  html[data-theme] #toast { bottom: 28px; left: calc(50% + var(--side) / 2); }
+  html[data-theme=material] #toast { left: calc(var(--side) + 24px); right: auto; max-width: 480px; }
+
+  .view, .large-title { max-width: 1080px; margin-left: auto; margin-right: auto; padding-left: 32px; padding-right: 32px; }
+  .appbar-row { padding: 0 24px; }
+  .large-title h1 { font-size: 34px; }
+  .view .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  [data-theme=material] .view .cards > .card { border-radius: var(--r-card); }
+  .tiles { grid-template-columns: repeat(4, 1fr); }
+  .tile.wide { grid-column: span 2; }
+  .chips.scroll { margin: 0 0 14px; padding: 0; flex-wrap: wrap; }
+  .search { max-width: 560px; }
+  .segmented { max-width: 420px; }
+
+  /* шторки → диалоги по центру */
+  html[data-theme] .sheet { left: 50%; right: auto; top: 50%; bottom: auto; width: min(560px, calc(100vw - 48px)); max-height: 86vh; border-radius: var(--r-sheet);
+    padding-bottom: 20px; transform: translate(-50%, -47%) scale(.97); opacity: 0; transition: transform .22s var(--ease), opacity .18s; }
+  html[data-theme] .sheet-wrap.open .sheet { transform: translate(-50%, -50%); opacity: 1; }
+  .grabber { display: none; }
+  .sheet-head { padding-top: 18px; }
+  html[data-theme] body:has(.sheet-wrap) #toast { top: calc(var(--sat) + 16px); bottom: auto; }
+}
+
+/* Телефон в горизонтальном положении: боковое меню поуже и плотнее, оно прокручивается, если не влезает по высоте */
+@media (orientation: landscape) and (max-height: 559px) and (min-width: 600px) {
+  :root { --side: 212px; }
+  html[data-theme] body { padding-bottom: calc(24px + var(--sab)); }
+  html[data-theme] .tabbar { padding-top: 8px; padding-right: 8px; gap: 2px; }
+  .side-head { padding: 2px 6px 8px; gap: 10px; }
+  .side-logo { width: 32px; height: 32px; border-radius: 8px; }
+  .side-head small { display: none; }
+  .side-new { height: 38px; margin-bottom: 6px; padding: 0 12px; }
+  html[data-theme] .tabbar .tab { height: 36px; min-height: 36px; gap: 14px; padding: 0 6px; }
+  html[data-theme] .tabbar .tab-ic { width: 24px; height: 24px; }
+  .side-extra { margin-top: 8px; padding-top: 8px; }
+  .view, .large-title { padding-left: 20px; padding-right: 20px; }
+  .large-title { padding-bottom: 8px; }
+  .large-title h1 { font-size: 26px; }
+  html[data-theme=material] .appbar.root .large-title h1 { font-size: 28px; }
+  .view .cards { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  html[data-theme] .fab { bottom: calc(16px + var(--sab)); right: calc(20px + var(--sar)); }
+  html[data-theme] #toast { bottom: calc(16px + var(--sab)); }
+  html[data-theme] .sheet { max-height: 92dvh; }
+}
+
+@media (min-width: 1400px) {
+  .view .order-card { min-height: 170px; }
+}

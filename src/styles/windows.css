@@ -1,0 +1,107 @@
+/* ===== Windows 11 · Fluent Design ===== */
+[data-theme=windows] {
+  --font: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', 'Inter Variable', system-ui, sans-serif;
+  --font-title: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', 'Inter Variable', sans-serif;
+  --r-card: 8px; --r-row: 6px; --r-btn: 4px; --r-chip: 4px; --r-sheet: 8px; --r-input: 4px;
+  --tabbar-h: 64px;
+}
+[data-theme=windows][data-scheme=light] {
+  --bg: #f3f3f3; --appbar-bg: #f3f3f3;
+  --surface: #fbfbfb; --surface-2: #f0f0f0;
+  --on: #1a1a1a; --on-2: #5f5f5f; --line: rgba(0,0,0,.0578); --stroke: rgba(0,0,0,.08);
+  --primary: oklch(0.47 0.15 var(--hue)); --on-primary: #fff;
+  --primary-c: oklch(0.93 0.04 var(--hue)); --on-primary-c: oklch(0.32 0.12 var(--hue));
+  --tab-bg: #f3f3f3;
+}
+[data-theme=windows][data-scheme=dark] {
+  --bg: #202020; --appbar-bg: #202020;
+  --surface: #2b2b2b; --surface-2: #323232;
+  --on: #ffffff; --on-2: #c5c5c5; --line: rgba(255,255,255,.0698); --stroke: rgba(255,255,255,.09);
+  --primary: oklch(0.78 0.11 var(--hue)); --on-primary: #000;
+  --primary-c: oklch(0.34 0.07 var(--hue)); --on-primary-c: oklch(0.92 0.05 var(--hue));
+  --tab-bg: #202020;
+}
+[data-theme=windows] html, [data-theme=windows] body { font-size: 14px; }
+[data-theme=windows] .large-title h1 { font-size: 28px; font-weight: 600; letter-spacing: 0; }
+[data-theme=windows] .appbar-title { font-size: 14px; font-weight: 600; }
+[data-theme=windows] .appbar.scrolled { box-shadow: 0 1px 0 var(--stroke); }
+[data-theme=windows] .subtitle { font-size: 13px; }
+[data-theme=windows] .section-h h2 { font-size: 14px; font-weight: 600; color: var(--on); }
+
+/* карточки: белая поверхность, тонкая обводка, тень-«уровень» */
+[data-theme=windows] .card, [data-theme=windows] .tile, [data-theme=windows] .quick-btn,
+[data-theme=windows] .row, [data-theme=windows] .search, [data-theme=windows] .theme-opt {
+  background: var(--surface); box-shadow: 0 0 0 1px var(--stroke), 0 1px 2px rgba(0,0,0,.04);
+}
+[data-theme=windows] .list { gap: 4px; overflow: visible; border-radius: 0; }
+[data-theme=windows] .list > .row { border-radius: var(--r-card); min-height: 52px; }
+[data-theme=windows] .cards { gap: 6px; }
+[data-theme=windows] .row-ic { background: transparent; color: var(--on); width: 32px; height: 32px; }
+[data-theme=windows] .row.warn .row-ic { background: transparent; }
+[data-theme=windows] .row-title { font-size: 14px; font-weight: 400; }
+[data-theme=windows] .row-sub { font-size: 12px; }
+[data-theme=windows] .tile { min-height: 96px; }
+[data-theme=windows] .tile-num { font-size: 28px; font-weight: 600; letter-spacing: -.01em; }
+[data-theme=windows] .tile-a { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+[data-theme=windows] .quick-btn { font-size: 12px; }
+[data-theme=windows] .oc-device { font-size: 15px; font-weight: 600; }
+[data-theme=windows] .badge { border-radius: 4px; font-size: 12px; }
+[data-theme=windows] .avatar { background: var(--primary-c); color: var(--on-primary-c); }
+
+/* кнопки, поля и чипы в стиле WinUI */
+[data-theme=windows] .btn { height: 32px; padding: 0 14px; font-size: 14px; font-weight: 400; border-radius: 4px; box-shadow: 0 0 0 1px var(--stroke), inset 0 -1px 0 rgba(0,0,0,.08); background: var(--surface); }
+[data-theme=windows] .btn:active { transform: none; filter: none; opacity: .8; }
+[data-theme=windows] .btn.lg { height: 40px; font-size: 14px; }
+[data-theme=windows] .btn.sm { height: 28px; font-size: 13px; padding: 0 10px; }
+[data-theme=windows] .btn.filled { background: var(--primary); color: var(--on-primary); box-shadow: inset 0 -1px 0 rgba(0,0,0,.2); }
+[data-theme=windows] .btn.tonal { background: var(--surface); color: var(--on); }
+[data-theme=windows] .btn.outlined { background: transparent; }
+[data-theme=windows] .btn.text { box-shadow: none; background: transparent; color: var(--primary); }
+[data-theme=windows] .btn.danger-filled { box-shadow: none; }
+[data-theme=windows] .btn-row.contact .btn { height: 64px; border-radius: 8px; }
+[data-theme=windows] .icon-btn { border-radius: 4px; width: 36px; height: 36px; }
+[data-theme=windows] .icon-btn.tonal { background: var(--surface); color: var(--on); box-shadow: 0 0 0 1px var(--stroke); }
+[data-theme=windows] .input { min-height: 34px; padding: 6px 10px; font-size: 14px; border-radius: 4px; background: var(--surface); border: 1px solid var(--stroke); border-bottom-color: color-mix(in srgb, var(--on) 40%, transparent); }
+[data-theme=windows] .input:focus { box-shadow: none; border-bottom: 2px solid var(--primary); padding-bottom: 5px; background: var(--bg); }
+[data-theme=windows] select.input { background-position: calc(100% - 16px) 14px, calc(100% - 11px) 14px; }
+[data-theme=windows] .search { height: 36px; border-radius: 4px; padding: 0 10px; }
+[data-theme=windows] .search input { font-size: 14px; }
+[data-theme=windows] .chip { height: 30px; padding: 0 12px; font-size: 13px; font-weight: 400; border-radius: 4px; background: var(--surface); border-color: var(--stroke); }
+[data-theme=windows] .chip.on { background: var(--primary); color: var(--on-primary); }
+[data-theme=windows] .segmented { border-radius: 6px; padding: 3px; background: var(--surface-2); }
+[data-theme=windows] .segmented button { height: 30px; border-radius: 4px; font-size: 14px; font-weight: 400; }
+[data-theme=windows] .segmented button.on { background: var(--surface); box-shadow: 0 0 0 1px var(--stroke); font-weight: 600; }
+[data-theme=windows] .switch { width: 40px; height: 20px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--on) 55%, transparent); background: transparent; }
+[data-theme=windows] .switch::after { top: 3px; left: 3px; width: 12px; height: 12px; }
+[data-theme=windows] .switch:checked::after { transform: translateX(20px); }
+[data-theme=windows] .fab { height: 40px; border-radius: 4px; padding: 0 16px; background: var(--primary); color: var(--on-primary); font-size: 14px; font-weight: 600; box-shadow: 0 8px 16px rgba(0,0,0,.14); }
+[data-theme=windows] .steps .step { height: 4px; }
+[data-theme=windows] .sc-name { font-size: 20px; font-weight: 600; }
+[data-theme=windows] .status-card { box-shadow: inset 3px 0 0 var(--c), 0 0 0 1px var(--stroke); }
+
+/* нижняя панель на узком окне */
+[data-theme=windows] .tabbar { box-shadow: 0 -1px 0 var(--stroke); }
+[data-theme=windows] .tab-ic { width: 40px; height: 28px; border-radius: 4px; }
+[data-theme=windows] .tab.active .tab-ic { color: var(--primary); }
+[data-theme=windows] .tab.active { color: var(--on); font-weight: 600; }
+
+/* диалоги вместо шторок: акриловая подложка, плавное появление */
+[data-theme=windows] .sheet { background: var(--bg); box-shadow: 0 32px 64px rgba(0,0,0,.28), 0 0 0 1px var(--stroke); }
+[data-theme=windows] .sheet-head h3 { font-size: 20px; font-weight: 600; }
+[data-theme=windows] .grabber { display: none; }
+[data-theme=windows] .sheet-head { padding-top: 18px; }
+[data-theme=windows] .scrim { background: rgba(0,0,0,.3); }
+[data-theme=windows] #toast { border-radius: 8px; background: var(--surface); color: var(--on); box-shadow: 0 8px 24px rgba(0,0,0,.2), 0 0 0 1px var(--stroke); }
+[data-theme=windows] .tp-windows { background: #f3f3f3; padding: 10px 6px 6px 22px; }
+.tp-windows { background: #f3f3f3; padding: 10px 6px 6px 22px; }
+.tp-windows i { background: #fff; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.tp-windows i:first-child { background: #0067c0; height: 10px; }
+.tp-windows b { left: 4px; right: auto; top: 10px; bottom: 6px; width: 12px; height: auto; border-radius: 3px; background: rgba(0,0,0,.06); }
+
+/* прокрутка в стиле Windows 11 */
+@media (hover: hover) {
+  [data-theme=windows] ::-webkit-scrollbar { width: 12px; height: 12px; }
+  [data-theme=windows] ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--on) 35%, transparent); border-radius: 6px; border: 4px solid transparent; background-clip: content-box; }
+  [data-theme=windows] ::-webkit-scrollbar-thumb:hover { border-width: 3px; }
+  [data-theme=windows] ::-webkit-scrollbar-track { background: transparent; }
+}

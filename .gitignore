@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.apk
+android/local.properties
+android/.gradle/
+android/app/build/
+android/build/
+ios/App/build/
+.DS_Store
+deliver/
+desktop/node_modules/
+desktop/release/
+desktop/app/
+release/
+keys/
