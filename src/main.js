@@ -270,11 +270,21 @@ function errorBlock(e) {
     <button class="btn tonal block" data-act="open" data-href="diag">Диагностика</button></div></div>`;
 }
 const showLoc = () => (API.me()?.locations?.length || 0) > 1;
-function orderCard(o) {
+// Кусок заметки вокруг найденного: в списке видно, почему заказ нашёлся
+function noteHit(note, q) {
+  q = (q || '').trim(); note = String(note || '').replace(/\s+/g, ' ');
+  const i = q ? note.toLowerCase().indexOf(q.toLowerCase()) : -1;
+  if (i < 0) return '';
+  const a = Math.max(0, i - 40), b = Math.min(note.length, i + q.length + 40);
+  return (a ? '…' : '') + esc(note.slice(a, i)) + '<mark>' + esc(note.slice(i, i + q.length)) + '</mark>' + esc(note.slice(i + q.length, b)) + (b < note.length ? '…' : '');
+}
+function orderCard(o, q = '') {
+  const hit = typeof q === 'string' && q ? noteHit(o.master_note, q) : '';
   return `<button class="card order-card" data-act="open" data-href="order/${o.id}">
     <div class="oc-top"><span class="oc-num">№${o.id}</span>${badge(o.status)}</div>
     <div class="oc-device">${esc(o.device)}</div>
     <div class="oc-defect">${esc(o.problem)}</div>
+    ${hit ? `<div class="oc-note">${icon('lock', 14)}<span>${hit}</span></div>` : ''}
     <div class="oc-bottom"><span>${esc(o.client_name || '')}</span><span class="oc-sum">${o.price ? money(o.price) : ''}</span></div>
     <div class="oc-meta">${icon('clock', 14)} ${fmtDate(o.created_at)}${showLoc() && o.location_name ? ' · ' + esc(o.location_name) : ''}${isOverdue(o) ? ' · <b class="danger">просрочен</b>' : ''}</div>
   </button>`;
@@ -382,9 +392,9 @@ function viewOrders() {
     title: 'Заказы',
     subtitle: r.data ? `${r.data.items.length} ${plural(r.data.items.length, 'заказ', 'заказа', 'заказов')}${locLabel()}` : 'Загрузка…',
     fab: { act: 'open', label: 'Новый заказ', data: 'data-href="order/new"' },
-    html: `<div class="search">${icon('search', 20)}<input type="search" id="q-orders" placeholder="№, телефон, имя, модель, IMEI" value="${esc(ui.orderQ)}" enterkeyhint="search"><button class="icon-btn sm search-scan" data-act="scan" aria-label="Сканировать QR заказа">${icon('scan', 20)}</button></div>
+    html: `<div class="search">${icon('search', 20)}<input type="search" id="q-orders" placeholder="№, телефон, имя, модель, IMEI, заметка" value="${esc(ui.orderQ)}" enterkeyhint="search"><button class="icon-btn sm search-scan" data-act="scan" aria-label="Сканировать QR заказа">${icon('scan', 20)}</button></div>
       <div class="chips scroll">${filters.map(([v, l]) => `<button class="chip ${v === ui.orderFilter ? 'on' : ''}" data-act="filter-orders" data-f="${v}" data-stay="1">${esc(l)}</button>`).join('')}</div>
-      ${stateBlock(r, (d) => `<div class="cards">${d.items.map(orderCard).join('') || empty('orders', q ? 'Ничего не найдено' : 'Здесь пока пусто')}</div>`)}`,
+      ${stateBlock(r, (d) => `<div class="cards">${d.items.map((o) => orderCard(o, q)).join('') || empty('orders', q ? 'Ничего не найдено' : 'Здесь пока пусто')}</div>`)}`,
     mount() {
       const el = $('#q-orders'); let t;
       el.addEventListener('input', () => {

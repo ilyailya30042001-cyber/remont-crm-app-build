@@ -334,3 +334,8 @@ html.dark .panic-kind.k-sw, [data-scheme=dark] .panic-kind.k-sw { color: #93c5fd
 .scan-manual input { flex: 1; min-width: 0; height: 44px; padding: 0 16px; border-radius: 99px; border: 0; outline: 0;
   background: rgba(255, 255, 255, .92); color: #000; font-size: 16px; }
 .scan [hidden] { display: none !important; }
+
+/* Поиск по заметке для себя: кусок заметки в карточке заказа */
+.oc-note { display: flex; align-items: flex-start; gap: 6px; margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--on-2); text-align: left; }
+.oc-note svg { flex: none; margin-top: 2px; }
+.oc-note mark { background: color-mix(in srgb, var(--primary) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }

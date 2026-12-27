@@ -1,7 +1,7 @@
 {
   "name": "remont-crm-desktop",
   "productName": "Ремонт CRM",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Ремонт CRM для Windows",
   "author": "Пульс Ремонт",
   "main": "main.cjs",
