@@ -258,9 +258,10 @@ body:has(.sheet-wrap) #toast.show { transform: translate(-50%, 0); }
 
 /* Android WebView: размытие (backdrop-filter) ломает закреплённые элементы — нижняя панель «ездит» и уходит за край.
    На Android отключаем размытие везде и делаем «стекло» плотным. */
-html.plat-android * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-html.plat-android[data-theme=ios] .tabbar-inner, html.plat-android[data-theme=ios] .fab,
-html.plat-android[data-theme=ios] .appbar-actions, html.plat-android[data-theme=ios] #toast { background: color-mix(in srgb, var(--surface) 94%, transparent); }
+html.plat-android:not(.android-glass) * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.plat-android:not(.android-glass)[data-theme=ios] .tabbar-inner, html.plat-android:not(.android-glass)[data-theme=ios] .fab,
+html.plat-android:not(.android-glass)[data-theme=ios] .appbar-actions, html.plat-android:not(.android-glass)[data-theme=ios] #toast { background: color-mix(in srgb, var(--surface) 94%, transparent); }
+html.plat-android:not(.android-glass)[data-theme=ios] .appbar .icon-btn { background: transparent; }
 html.plat-android[data-theme=ios] .appbar.scrolled, html.plat-android[data-theme=nothing] .appbar { background: var(--bg); }
 html.plat-android .tabbar { will-change: auto; }
 
@@ -339,3 +340,8 @@ html.dark .panic-kind.k-sw, [data-scheme=dark] .panic-kind.k-sw { color: #93c5fd
 .oc-note { display: flex; align-items: flex-start; gap: 6px; margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--on-2); text-align: left; }
 .oc-note svg { flex: none; margin-top: 2px; }
 .oc-note mark { background: color-mix(in srgb, var(--primary) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+
+/* Ползунок «Прозрачность стекла» */
+.glass-range { display: flex; align-items: center; gap: 12px; }
+.glass-range input { flex: 1; min-width: 0; accent-color: var(--primary); }
+.glass-range b { min-width: 2.2em; text-align: right; font-variant-numeric: tabular-nums; }

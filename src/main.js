@@ -15,13 +15,14 @@ import { Browser } from '@capacitor/browser';
 import { LocalNotifications } from '@capacitor/local-notifications';
 
 import * as API from './api.js';
-import { getSettings, setSettings, onSettings } from './settings.js';
+import { getSettings, setSettings, saveSettingsQuiet, onSettings } from './settings.js';
 import { icon } from './icons.js';
 import * as D from './diag.js';
 import * as Push from './push.js';
 import * as Upd from './update.js';
 import * as Scan from './scan.js';
 import * as Panic from './panic.js';
+import * as Glass from './glass.js';
 
 D.installGlobalHandlers();
 
@@ -84,6 +85,9 @@ function applyTheme() {
   root.dataset.theme = theme();
   root.dataset.scheme = dark ? 'dark' : 'light';
   root.style.setProperty('--hue', ACCENTS[s.accent || (theme() === 'ios' ? 'blue' : 'teal')] ?? 175);
+  Glass.apply((s.glass ?? 65) / 100);
+  root.classList.toggle('android-glass', platform === 'android' && !!s.androidGlass);
+  root.classList.toggle('lg-refract', Glass.canRefract && theme() === 'ios' && (platform !== 'android' || !!s.androidGlass));
   const meta = $('meta[name=theme-color]');
   if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg').trim() || (dark ? '#000' : '#fff');
   if (desktop) { const cs = getComputedStyle(root); desktop.setTitleBar(cs.getPropertyValue('--bg').trim(), cs.getPropertyValue('--on').trim()); }
@@ -196,7 +200,7 @@ function render(nav = true) {
     ${v.fab ? `<button class="fab" data-act="${v.fab.act}" ${v.fab.data || ''}>${icon('plus')}<span>${esc(v.fab.label)}</span></button>` : ''}
     <nav class="tabbar" role="tablist"><div class="side-head"><img class="side-logo" src="icon-256.png" alt=""><span><b>${esc(API.me()?.shop?.shop_name || 'Ремонт CRM')}</b><small>${esc(API.me()?.user?.name || '')}</small></span></div>
       <button class="side-new" data-act="open" data-href="order/new">${icon('plus', 20)}<span>Новый заказ</span></button>
-      <div class="tabbar-inner">
+      <div class="tabbar-inner"><span class="tab-glow" hidden></span>
       ${TABS.map((t) => `<button class="tab ${t.id === tab ? 'active' : ''}" data-act="tab" data-tab="${t.id}" role="tab" aria-selected="${t.id === tab}">
         <span class="tab-ic">${icon(t.icon)}${t.id === 'leads' && ui.newLeads ? `<b class="tab-badge">${ui.newLeads > 99 ? '99+' : ui.newLeads}</b>` : ''}${t.id === 'more' && Upd.hasUpdate() ? '<i class="tab-dot" title="Доступно обновление"></i>' : ''}</span><span class="tab-label">${t.title}</span></button>`).join('')}
     </div>
@@ -208,6 +212,7 @@ function render(nav = true) {
   if (!same) document.scrollingElement.scrollTop = navDir === 'push' ? 0 : scrollMem[hash] || 0;
   lastHash = hash; navDir = 'none';
   onScroll();
+  Glass.mount(!same || nav);
   if (focusId) { const el = document.getElementById(focusId); if (el) { el.focus(); try { el.setSelectionRange(selStart, selStart); } catch {} } }
   try { const r = v.mount?.(); if (r?.catch) r.catch((e) => D.report(e, 'Подготовка экрана')); } catch (err) { D.report(err, 'Подготовка экрана'); }
 }
@@ -874,6 +879,9 @@ function viewMore() {
           <span class="tp-name">${t.name}</span><span class="tp-sub">${t.sub}</span></button>`).join('')}</div>
         <div class="card form-card">
           ${field('Тема', chips('scheme', [['auto', 'Как в системе'], ['light', 'Светлая'], ['dark', 'Тёмная']], s.scheme))}
+          ${cur === 'ios' ? field('Прозрачность стекла', `<div class="glass-range"><input type="range" id="glass-range" min="0" max="100" step="1" value="${s.glass ?? 65}" aria-label="Прозрачность стекла"><b id="glass-val">${s.glass ?? 65}</b></div>`,
+            'Нижняя панель и плавающие кнопки: 0 — матовое стекло, 100 — прозрачное') : ''}
+          ${cur === 'ios' && platform === 'android' ? toggle('androidGlass', 'Размытие на Android', !!s.androidGlass, false, 'Проверка: если нижняя панель начнёт дёргаться или уезжать при прокрутке — выключите') : ''}
           ${cur !== 'nothing' ? field('Акцентный цвет', `<div class="swatches">${Object.entries(ACCENTS).map(([k, h]) => `<button class="swatch ${(s.accent || (cur === 'ios' ? 'blue' : 'teal')) === k ? 'on' : ''}" style="--h:${h}" data-act="set-accent" data-v="${k}" aria-label="${k}"></button>`).join('')}</div>`) : ''}
           ${s.theme ? `<button class="link" data-act="set-theme" data-v="">Выбирать автоматически по телефону</button>` : '<span class="field-hint">Выбрано автоматически по вашему телефону</span>'}
         </div>`)}
@@ -887,6 +895,12 @@ function viewMore() {
       $$('[data-chips="scheme"] .chip').forEach((b) => b.addEventListener('click', () => setSettings({ scheme: b.dataset.v })));
       $$('[data-chips="deviceLoc"] .chip').forEach((b) => b.addEventListener('click', () => setSettings({ deviceLoc: +b.dataset.v || null })));
       $$('[data-chips="viewLoc"] .chip').forEach((b) => b.addEventListener('click', () => { setSettings({ viewLoc: +b.dataset.v || null }); toast('Показываю: ' + b.textContent); }));
+      const gr = $('#glass-range');
+      if (gr) {
+        gr.addEventListener('input', () => { $('#glass-val').textContent = gr.value; Glass.apply(gr.value / 100); });
+        gr.addEventListener('change', () => saveSettingsQuiet({ glass: +gr.value }));
+      }
+      $('[name=androidGlass]')?.addEventListener('change', (e) => setSettings({ androidGlass: e.target.checked }));
       $('[name=notify]')?.addEventListener('change', (e) => { setSettings({ notify: e.target.checked }); if (e.target.checked) startPush(); else Push.stop(); });
     },
   };

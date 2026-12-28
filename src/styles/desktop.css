@@ -35,6 +35,10 @@ html.electron { --sat: 40px; }
   .side-logo { width: 40px; height: 40px; border-radius: 10px; flex: none; }
   .side-new { display: flex; flex: none; align-items: center; gap: 10px; height: 44px; padding: 0 16px; margin-bottom: 10px; border-radius: var(--r-btn);
     background: var(--primary); color: var(--on-primary); font-weight: 600; }
+  /* боковое меню: без «жидкого стекла» нижней панели (src/glass.js) */
+  html[data-theme=ios] .tabbar-inner, html.lg-refract[data-theme=ios] .tabbar-inner { background: none; box-shadow: none; overflow: visible; -webkit-backdrop-filter: none; backdrop-filter: none; isolation: auto; }
+  html[data-theme=ios] .tabbar-inner::after, html[data-theme=ios] .tab-glow { display: none; }
+  html[data-theme=ios] body, html[data-theme=ios] body.has-fab { padding-bottom: 40px; }
   html[data-theme] .tabbar-inner { flex: none; flex-direction: column; height: auto; max-width: none; margin: 0; padding: 0; gap: 2px; border-radius: 0;
     background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .side-extra { display: flex; flex: none; flex-direction: column; gap: 2px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }

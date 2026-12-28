@@ -3,19 +3,21 @@
   --font: -apple-system, 'SF Pro Text', 'Inter Variable', system-ui, sans-serif;
   --font-title: -apple-system, 'SF Pro Display', 'Inter Variable', system-ui, sans-serif;
   --r-card: 26px; --r-row: 26px; --r-chip: 99px; --r-sheet: 38px; --r-input: 12px;
-  --tabbar-h: 70px;
+  --tabbar-h: 78px;   /* панель 64 + отступ снизу 14: от этого считаются всплывающие подсказки */
   --tint: oklch(0.6 0.19 var(--hue));
 }
 [data-theme=ios][data-scheme=light] {
   --bg: #f2f2f7; --appbar-bg: rgba(242,242,247,.72); --surface: #fff; --surface-2: #e5e5ea; --on: #000; --on-2: #8a8a8e; --line: rgba(60,60,67,.16);
   --primary: oklch(0.56 0.19 var(--hue)); --on-primary: #fff; --primary-c: color-mix(in srgb, var(--primary) 13%, #fff); --on-primary-c: var(--primary);
   --glass: rgba(255,255,255,.62); --glass-edge: rgba(255,255,255,.95); --glass-shadow: 0 8px 32px rgba(0,0,0,.12);
+  --lg-tint: 255 255 255; --lg-sel: rgba(0,0,0,.07); --lg-shadow: 0 10px 28px rgba(0,0,0,.16), 0 2px 6px rgba(0,0,0,.08);
   --danger: #ff3b30; --ok: #34c759;
 }
 [data-theme=ios][data-scheme=dark] {
   --bg: #000; --appbar-bg: rgba(0,0,0,.6); --surface: #1c1c1e; --surface-2: #2c2c2e; --on: #fff; --on-2: #98989f; --line: rgba(84,84,88,.5);
   --primary: oklch(0.7 0.17 var(--hue)); --on-primary: #fff; --primary-c: color-mix(in srgb, var(--primary) 22%, #1c1c1e); --on-primary-c: var(--primary);
   --glass: rgba(40,40,44,.55); --glass-edge: rgba(255,255,255,.18); --glass-shadow: 0 8px 32px rgba(0,0,0,.5);
+  --lg-tint: 51 51 53; --lg-sel: rgba(255,255,255,.14); --lg-shadow: 0 10px 30px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.3);
   --danger: #ff453a; --ok: #30d158;
 }
 [data-theme=ios] .appbar { background: transparent; }
@@ -24,9 +26,10 @@
 [data-theme=ios] .appbar-title { position: absolute; left: 70px; right: 70px; text-align: center; font-size: 17px; font-weight: 600; pointer-events: none; }
 [data-theme=ios] .appbar-actions { margin-left: auto; }
 /* стеклянные круглые кнопки в шапке (iOS 26+) */
-[data-theme=ios] .appbar .icon-btn { width: 44px; height: 44px; background: var(--glass); box-shadow: inset 0 0 0 .5px var(--glass-edge), 0 2px 10px rgba(0,0,0,.08);
-  -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%); color: var(--on); }
-[data-theme=ios] .appbar-actions { background: var(--glass); border-radius: 99px; box-shadow: inset 0 0 0 .5px var(--glass-edge), 0 2px 10px rgba(0,0,0,.08); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+[data-theme=ios] .appbar .icon-btn { width: 44px; height: 44px; background: rgb(var(--lg-tint) / var(--lg-haze, .41)); box-shadow: inset 0 0 0 .5px var(--glass-edge), 0 2px 10px rgba(0,0,0,.08);
+  -webkit-backdrop-filter: blur(var(--lg-blur, 9px)) saturate(1.35); backdrop-filter: blur(var(--lg-blur, 9px)) saturate(1.35); color: var(--on); }
+[data-theme=ios] .appbar-actions { background: rgb(var(--lg-tint) / var(--lg-haze, .41)); border-radius: 99px; box-shadow: inset 0 0 0 .5px var(--glass-edge), 0 2px 10px rgba(0,0,0,.08); -webkit-backdrop-filter: blur(var(--lg-blur, 9px)) saturate(1.35); backdrop-filter: blur(var(--lg-blur, 9px)) saturate(1.35); }
+[data-theme=ios] .appbar-actions .icon-btn { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 [data-theme=ios] .appbar-actions:empty { display: none; }
 [data-theme=ios] .appbar-actions .icon-btn { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--primary); }
 [data-theme=ios] .appbar-actions .btn { height: 44px; }
@@ -76,19 +79,36 @@
 [data-theme=ios] .input:focus { box-shadow: 0 0 0 2px var(--primary); }
 [data-theme=ios] .badge { font-weight: 600; font-size: 13px; }
 [data-theme=ios] .icon-btn.tonal { background: var(--primary-c); color: var(--primary); }
-[data-theme=ios] .fab { width: 56px; height: 56px; padding: 0; justify-content: center; border-radius: 50%; background: var(--glass); color: var(--primary);
-  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: inset 0 0 0 .5px var(--glass-edge), var(--glass-shadow); bottom: calc(var(--tabbar-h) + var(--sab) + 22px); }
+[data-theme=ios] .fab { width: 56px; height: 56px; padding: 0; justify-content: center; border-radius: 50%; background: rgb(var(--lg-tint) / var(--lg-haze, .41)); color: var(--primary);
+  -webkit-backdrop-filter: blur(var(--lg-blur, 9px)) saturate(1.35); backdrop-filter: blur(var(--lg-blur, 9px)) saturate(1.35); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--lg-shadow);
+  right: calc(22px + var(--sar)); bottom: calc(14px + 64px + 16px + var(--sab)); }
 [data-theme=ios] .fab span { display: none; }
 
-/* плавающий «стеклянный» таб-бар */
-[data-theme=ios] .tabbar { background: none; left: 16px; right: 16px; bottom: max(var(--sab), 12px); padding: 0; pointer-events: none; }
-[data-theme=ios] .tabbar-inner { pointer-events: auto; height: 64px; max-width: 480px; border-radius: 99px; padding: 4px; background: var(--glass);
-  -webkit-backdrop-filter: blur(24px) saturate(190%); backdrop-filter: blur(24px) saturate(190%);
-  box-shadow: inset 0 0 0 .5px var(--glass-edge), inset 0 1px 1px rgba(255,255,255,.35), var(--glass-shadow); }
-[data-theme=ios] .tab { border-radius: 99px; gap: 1px; font-size: 10.5px; font-weight: 600; color: var(--on); transition: background .3s var(--ease), color .2s; }
+/* Плавающая панель вкладок — «жидкое стекло» (src/glass.js). Слои снизу вверх: размытое и преломлённое содержимое под
+   панелью с повышенной насыщенностью (backdrop-filter), дымка (фон), выделение активной вкладки, кант (::after), иконки. */
+[data-theme=ios] .tabbar { background: none; left: calc(22px + var(--sal)); right: calc(22px + var(--sar)); bottom: calc(14px + var(--sab)); padding: 0; pointer-events: none; }
+[data-theme=ios] .tabbar-inner { position: relative; isolation: isolate; pointer-events: auto; height: 64px; max-width: 480px; border-radius: 32px; padding: 5px; overflow: hidden;
+  background: rgb(var(--lg-tint) / var(--lg-haze, .41));
+  -webkit-backdrop-filter: blur(var(--lg-blur, 9px)) saturate(1.35); backdrop-filter: blur(var(--lg-blur, 9px)) saturate(1.35);
+  box-shadow: var(--lg-shadow); }
+html.lg-refract[data-theme=ios] .tabbar-inner { backdrop-filter: blur(var(--lg-blur, 9px)) url(#lg-refract) saturate(1.35); }
+[data-theme=ios] .tabbar-inner::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1.2px; pointer-events: none;
+  background: linear-gradient(var(--rim-angle, 125deg), var(--lg-rim-0, #fff) 0, var(--lg-rim-1, #80808030) var(--rim-mid, 16%), var(--lg-rim-2, #ffffffe6) var(--rim-end, 33%));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+[data-theme=ios][data-scheme=light] .tabbar-inner { --lg-rim-0: #ffffff; --lg-rim-1: #80808030; --lg-rim-2: #ffffffe6; }
+[data-theme=ios][data-scheme=dark] .tabbar-inner { --lg-rim-0: #ffffff8c; --lg-rim-1: #ffffff24; --lg-rim-2: #ffffff59; }
+[data-theme=ios] .tab-glow { position: absolute; z-index: 0; left: 0; top: 5px; bottom: 5px; width: 0; border-radius: 99px; background: var(--lg-sel);
+  transition: transform .38s cubic-bezier(.34, 1.28, .64, 1), width .38s cubic-bezier(.34, 1.28, .64, 1); will-change: transform; }
+[data-theme=ios] .tab-glow.still { transition: none; }
+.tab-glow { display: none; } [data-theme=ios] .tab-glow:not([hidden]) { display: block; }
+[data-theme=ios] .tab { position: relative; z-index: 1; border-radius: 99px; gap: 1px; font-size: 10.5px; font-weight: 600; color: var(--on); transition: color .2s; }
 [data-theme=ios] .tab-ic { height: 28px; width: auto; }
-[data-theme=ios] .tab.active { color: var(--primary); background: color-mix(in srgb, var(--on) 8%, transparent); }
-[data-theme=ios] body { padding-bottom: calc(var(--tabbar-h) + max(var(--sab), 12px) + 24px); }
+[data-theme=ios] .tab.active { color: var(--primary); background: none; }
+[data-theme=ios] body { padding-bottom: calc(118px + var(--sab)); }
+[data-theme=ios] body.has-fab { padding-bottom: calc(118px + 72px + var(--sab)); }
+.lg-svg { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+/* «Уменьшить прозрачность» в настройках системы — плотное стекло */
+@media (prefers-reduced-transparency: reduce) { [data-theme=ios] .tabbar-inner, [data-theme=ios] .fab, [data-theme=ios] .appbar-actions { --lg-haze: .94; } }
 
 [data-theme=ios] .sheet { background: var(--bg); margin: 0 8px; border-radius: var(--r-sheet); bottom: max(var(--sab), 8px); padding-bottom: 16px; left: 0; right: 0; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
 [data-theme=ios] .sheet-wrap.open .sheet { transform: none; }
