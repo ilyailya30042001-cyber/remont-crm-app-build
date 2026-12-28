@@ -27,8 +27,13 @@ jobs:
       - uses: actions/upload-artifact@v5
         with: { name: windows, path: desktop/release/RemontCRM-*.exe }
 
+  # Свободных Mac у GitHub бывает мало: собираем сразу на двух видах, в выпуск идёт любой собравшийся файл
   ios:
-    runs-on: macos-15-intel   # очередь Mac на Apple Silicon у GitHub часто переполнена
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-15-intel, macos-15]
+    runs-on: ${{ matrix.mac }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -43,7 +48,7 @@ jobs:
           V=$(node -p "require('./package.json').version")
           zip -qr "RemontCRM-$V-unsigned.ipa" Payload
       - uses: actions/upload-artifact@v5
-        with: { name: ios, path: RemontCRM-*-unsigned.ipa }
+        with: { name: 'ios-${{ matrix.mac }}', path: RemontCRM-*-unsigned.ipa }
 
   # Выпуск с готовыми файлами: отсюда их забирает сервер мастерской
   release:
