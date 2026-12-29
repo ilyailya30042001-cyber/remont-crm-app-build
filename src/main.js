@@ -999,9 +999,22 @@ function toast(text, ms = 2200) {
   el.textContent = text; el.classList.add('show');
   clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms);
 }
+// Ссылки сервера (печать, вход в кабинет) ведём на тот адрес, с которым приложение уже работает:
+// сервер за прокси может вернуть свой внутренний адрес (127.0.0.1), и страница не откроется
+function serverLink(url) {
+  try {
+    const u = new URL(url), srv = new URL(API.getAuth().server);
+    if (u.pathname.startsWith('/api/m1/') && u.origin !== srv.origin) return srv.origin + u.pathname + u.search;
+  } catch {}
+  return url;
+}
 async function openUrl(url) {
-  try { if (native) await Browser.open({ url }); else window.open(url, '_blank'); }
-  catch (e) { D.report(e, 'Открытие ссылки'); }
+  url = serverLink(url);
+  try {
+    if (native) await Browser.open({ url });
+    else if (window.desktop?.openPrint && /\/api\/m1\/print\//.test(url)) await window.desktop.openPrint(url);   // Windows: печать в окне приложения
+    else if (!window.open(url, '_blank') && !window.desktop) location.href = url;
+  } catch (e) { D.report(e, 'Открытие ссылки'); toast('Не удалось открыть: ' + (e?.message || e), 4000); }
 }
 async function shareText(title, text) {
   try {

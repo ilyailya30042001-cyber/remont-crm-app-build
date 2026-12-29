@@ -36,7 +36,7 @@ function createWindow() {
 
   // Ссылки наружу (сайт, квитанции, WhatsApp, tel:) — в браузер / системные приложения
   const external = (url) => {
-    if (/^(https?|tel|sms|mailto):/i.test(url)) shell.openExternal(url).catch(() => {});
+    if (/^(https?|tel|sms|mailto):/i.test(url)) shell.openExternal(url).catch((e) => dialog.showErrorBox('Ремонт CRM', `Не удалось открыть ссылку в браузере:\n${url}\n\n${e.message}`));
   };
   win.webContents.setWindowOpenHandler(({ url }) => { external(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => {
@@ -83,6 +83,31 @@ function buildTray() {
   tray.on('click', showWindow);
   tray.on('right-click', () => tray.setContextMenu(menu()));
 }
+
+// Квитанции, акты, наклейки и чеки — в отдельном окне приложения, без внешнего браузера.
+// На странице есть кнопка «Печать» (window.print), а Ctrl+P печатает сразу.
+function openPrint(url) {
+  if (!/^https?:\/\/[^/]+\/api\/m1\/print\//i.test(url)) throw new Error('Это не ссылка на печать');
+  const pw = new BrowserWindow({
+    width: 900, height: 900, parent: win, title: 'Печать — Ремонт CRM', icon: ICON, autoHideMenuBar: true,
+    webPreferences: { contextIsolation: true, sandbox: true, spellcheck: false },
+  });
+  Menu.setApplicationMenu(null);
+  const origin = new URL(url).origin;
+  pw.webContents.setWindowOpenHandler(({ url: u }) => { if (/^https?:/i.test(u)) shell.openExternal(u).catch(() => {}); return { action: 'deny' }; });
+  pw.webContents.on('will-navigate', (e, u) => { if (!u.startsWith(origin)) { e.preventDefault(); if (/^https?:/i.test(u)) shell.openExternal(u).catch(() => {}); } });
+  pw.webContents.on('before-input-event', (e, i) => {
+    if (i.type === 'keyDown' && (i.control || i.meta) && i.key.toLowerCase() === 'p') { e.preventDefault(); pw.webContents.print(); }
+    if (i.type === 'keyDown' && i.key === 'Escape') pw.close();
+  });
+  pw.webContents.on('did-fail-load', (_e, code, desc, u, isMain) => {
+    if (!isMain) return;
+    dialog.showErrorBox('Ремонт CRM', `Страница печати не открылась (${desc}, ${code}).\n${u}\n\nПроверьте интернет и адрес сервера.`);
+    pw.close();
+  });
+  return pw.loadURL(url);
+}
+ipcMain.handle('open-print', (_e, url) => openPrint(url));
 
 // --- связь с интерфейсом
 ipcMain.on('titlebar', (_e, { color, symbol }) => {

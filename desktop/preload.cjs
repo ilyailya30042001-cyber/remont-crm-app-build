@@ -7,5 +7,6 @@ contextBridge.exposeInMainWorld('desktop', {
   setTitleBar: (color, symbol) => ipcRenderer.send('titlebar', { color, symbol }),
   show: () => ipcRenderer.send('show'),
   attention: (count) => ipcRenderer.send('attention', count || 0),
+  openPrint: (url) => ipcRenderer.invoke('open-print', url),
   onNavigate: (fn) => ipcRenderer.on('navigate', (_e, route) => fn(route)),
 });
